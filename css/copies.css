@@ -1,0 +1,155 @@
+/* ================================================
+   Copies selection page — layered on top of the
+   shared style.css (velvet background, filmstrip,
+   bokeh, flash, CSS variables)
+   ================================================ */
+
+html, body{
+    overflow: auto; /* this page can be taller than the viewport with many photos */
+}
+
+.copies-layout{
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1100px;
+    width: 100%;
+    padding: 60px 24px;
+}
+
+/* ---- left: question + choices ---- */
+.copies-question{
+    flex: 1 1 360px;
+    max-width: 460px;
+    text-align: center;
+}
+
+#copiesTitle{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.45);
+}
+
+#copiesSubtitle{
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: rgba(247,236,225,0.65);
+    margin-bottom: 36px;
+}
+
+.copy-stepper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 36px;
+    margin-bottom: 36px;
+}
+
+.stepper-btn{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(247,236,225,0.35);
+    background: transparent;
+    color: var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.stepper-btn:hover{
+    border-color: var(--gold);
+    background: rgba(242,183,5,0.08);
+}
+.stepper-btn:active{
+    transform: scale(0.92);
+}
+.stepper-btn:disabled{
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+}
+
+.stepper-count{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: 3.4rem;
+    min-width: 60px;
+    text-align: center;
+}
+
+.confirm-btn{
+    font-size: 1.05rem;
+    padding: 14px 46px;
+}
+    border: none;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    background: var(--gold);
+    color: #1c0f13;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn:hover{ transform: translateY(-1px); }
+
+/* ---- right: photo preview ---- */
+.copies-preview{
+    flex: 1 1 260px;
+    max-width: 320px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(247,236,225,0.12);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+}
+
+.copies-preview h2{
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(247,236,225,0.6);
+    margin-bottom: 18px;
+}
+
+.copies-photo-strip{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: 14px;
+}
+
+.copies-photo-strip img{
+    width: 100%;
+    max-width: 220px;
+    border-radius: 12px;
+    border: 3px solid var(--gold);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+.copies-photo-strip .empty-note{
+    font-size: 0.85rem;
+    color: rgba(247,236,225,0.5);
+}
+
+@media (max-width: 700px){
+    .copies-layout{
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 32px;
+        padding: 32px 20px 60px;
+    }
+    .copies-preview{ max-width: 320px; width: 100%; }
+    .countBtn{ width: 76px; height: 76px; font-size: 2rem; }
+}

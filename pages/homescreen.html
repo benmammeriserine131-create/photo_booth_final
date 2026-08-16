@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BedroBooth</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- Background image -->
+    <div id="bgImage" class="bg-image"></div>
+
+    <div class="filmstrip left"></div>
+    <div class="filmstrip right"></div>
+
+    <div class="bokeh gold"
+         style="width:120px;height:120px; top:22%; left:12%; animation-delay:0s;">
+    </div>
+
+    <div class="bokeh rose"
+         style="width:90px;height:90px; top:70%; left:85%; animation-delay:1.2s;">
+    </div>
+
+    <div class="bokeh gold"
+         style="width:70px;height:70px; top:78%; left:8%; animation-delay:2.4s;">
+    </div>
+
+    <div class="bokeh rose"
+         style="width:100px;height:100px; top:18%; left:88%; animation-delay:3.6s;">
+    </div>
+
+    <div class="flash-burst"></div>
+    <div class="flash-white"></div>
+
+    <!-- Admin-uploaded logo image — sits at the top of the page, never replaces the brand text -->
+    <img id="logoImage" class="logo-image" alt="" hidden>
+
+    <div class="content">
+
+        <h1 class="logo" id="brandText">BedroBooth</h1>
+
+        <p class="tagline" id="taglineText">
+            Welcome to our coffee shop
+        </p>
+
+        <p class="cta">
+            Tap anywhere to start
+        </p>
+
+    </div>
+
+    <!-- Kiosk operator access to settings, tucked away and low-contrast -->
+    <a href="admin.html"
+       class="settings-link"
+       aria-label="Settings"
+       title="Settings">
+       ⚙
+    </a>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/index.js"></script>
+
+</body>
+</html>

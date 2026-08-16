@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="data:,">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BedroBooth — Settings</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+  <header class="admin-header">
+    <h1>
+      Bedro<span class="accent">Booth</span>
+      <span class="subtitle">Settings</span>
+    </h1>
+
+    <a href="homescreen.html" class="back-link">
+      ← Back to Home
+    </a>
+  </header>
+
+
+  <main class="admin-grid">
+
+    <!-- DISPLAY NAME -->
+    <section class="panel">
+
+      <h2>Display Name</h2>
+
+      <p class="hint">
+        The text displayed on the home screen instead of "BedroBooth".
+      </p>
+
+      <div class="field">
+        <label for="brandNameInput">Brand Name</label>
+
+        <input
+          type="text"
+          id="brandNameInput"
+          placeholder="BedroBooth"
+          maxlength="40"
+        >
+      </div>
+
+
+      <div class="field">
+        <label for="taglineInput">Tagline</label>
+
+        <input
+          type="text"
+          id="taglineInput"
+          placeholder="Welcome to our coffee shop"
+          maxlength="60"
+        >
+      </div>
+
+    </section>
+
+
+    <!-- LOGO -->
+    <section class="panel">
+
+      <h2>Logo</h2>
+
+      <p class="hint">
+        Transparent PNG recommended. The logo is displayed at the top of the screen and never replaces the name above.
+      </p>
+
+      <label
+        class="dropzone"
+        id="logoDropzone"
+        for="logoFileInput"
+      >
+
+        <span id="logoDropzoneLabel">
+          Drag your logo here, or click to choose
+        </span>
+
+        <input
+          type="file"
+          id="logoFileInput"
+          accept="image/*"
+          hidden
+        >
+
+      </label>
+
+
+      <div class="field">
+
+        <label for="logoUrlInput">
+          Or paste a logo URL
+        </label>
+
+        <input
+          type="text"
+          id="logoUrlInput"
+          placeholder="https://…"
+        >
+
+      </div>
+
+
+      <button
+        class="btn ghost"
+        id="clearLogoBtn"
+        type="button"
+      >
+        Remove Logo
+      </button>
+
+    </section>
+
+
+    <!-- BACKGROUND IMAGE -->
+    <section class="panel">
+
+      <h2>Background Image</h2>
+
+      <p class="hint">
+        Choose an image from your device, or paste a direct link.
+      </p>
+
+
+      <label
+        class="dropzone"
+        id="dropzone"
+        for="bgFileInput"
+      >
+
+        <span id="dropzoneLabel">
+          Drag an image here, or click to choose
+        </span>
+
+        <input
+          type="file"
+          id="bgFileInput"
+          accept="image/*"
+          hidden
+        >
+
+      </label>
+
+
+      <div class="field">
+
+        <label for="bgUrlInput">
+          Or paste an image URL
+        </label>
+
+        <input
+          type="text"
+          id="bgUrlInput"
+          placeholder="https://…"
+        >
+
+      </div>
+
+
+      <button
+        class="btn ghost"
+        id="clearBgBtn"
+        type="button"
+      >
+        Remove Image
+      </button>
+
+    </section>
+
+
+    <!-- COLOR PALETTE -->
+    <section class="panel">
+
+      <h2>Color Palette</h2>
+
+      <p class="hint">
+        Adjust each color, or choose one of the presets.
+      </p>
+
+
+      <div class="presets" id="presets">
+
+        <button
+          class="preset-swatch"
+          data-preset="velvet"
+          title="Classic Velvet"
+          style="background: linear-gradient(135deg,#2b0f16,#f2b705)"
+        ></button>
+
+
+        <button
+          class="preset-swatch"
+          data-preset="neon"
+          title="Neon Studio"
+          style="background: linear-gradient(135deg,#0d1b1e,#38f2c8)"
+        ></button>
+
+
+        <button
+          class="preset-swatch"
+          data-preset="pastel"
+          title="Pastel Dream"
+          style="background: linear-gradient(135deg,#2e1f33,#ffb6d5)"
+        ></button>
+
+      </div>
+
+
+      <div class="color-grid">
+
+        <div class="field color-field">
+
+          <label for="colorVelvet">
+            Background (Velvet)
+          </label>
+
+          <input
+            type="color"
+            id="colorVelvet"
+          >
+
+        </div>
+
+
+        <div class="field color-field">
+
+          <label for="colorVelvetDeep">
+            Background (Deep)
+          </label>
+
+          <input
+            type="color"
+            id="colorVelvetDeep"
+          >
+
+        </div>
+
+
+        <div class="field color-field">
+
+          <label for="colorGold">
+            Gold Accent
+          </label>
+
+          <input
+            type="color"
+            id="colorGold"
+          >
+
+        </div>
+
+
+        <div class="field color-field">
+
+          <label for="colorRose">
+            Pink Accent
+          </label>
+
+          <input
+            type="color"
+            id="colorRose"
+          >
+
+        </div>
+
+
+        <div class="field color-field">
+
+          <label for="colorInk">
+            Text
+          </label>
+
+          <input
+            type="color"
+            id="colorInk"
+          >
+
+        </div>
+
+
+        <div class="field color-field">
+
+          <label for="colorFlash">
+            Flash
+          </label>
+
+          <input
+            type="color"
+            id="colorFlash"
+          >
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- LIVE PREVIEW -->
+    <section class="panel preview-panel">
+
+      <h2>Live Preview</h2>
+
+      <p class="hint">
+        Updates instantly, without reloading.
+      </p>
+
+
+      <!-- Inline live preview: a real (scaled) copy of the home screen,
+           not an iframe — so it updates instantly with no reload and no
+           cross-origin/localStorage restrictions when opened via file://. -->
+
+      <div class="preview-frame">
+
+        <div class="mini-stage" id="miniStage">
+
+          <div
+            class="mini-bg"
+            id="miniBgImage"
+          ></div>
+
+
+          <div class="mini-filmstrip left"></div>
+          <div class="mini-filmstrip right"></div>
+
+
+          <div
+            class="mini-bokeh gold"
+            style="width:46px;height:46px; top:18%; left:20%;"
+          ></div>
+
+
+          <div
+            class="mini-bokeh rose"
+            style="width:34px;height:34px; top:65%; left:78%; animation-delay:1.2s;"
+          ></div>
+
+
+          <div class="mini-flash-burst"></div>
+          <div class="mini-flash-white"></div>
+
+
+          <img
+            id="miniLogoImage"
+            class="mini-logo-image"
+            alt=""
+            hidden
+          >
+
+
+          <div class="mini-content">
+
+            <h3
+              class="mini-logo"
+              id="miniBrandText"
+            >
+              BedroBooth
+            </h3>
+
+
+            <p
+              class="mini-tagline"
+              id="miniTaglineText"
+            >
+              Welcome to our coffee shop
+            </p>
+
+
+            <p class="mini-cta">
+              Tap anywhere to start
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="admin-footer">
+
+    <button
+      class="btn"
+      id="saveBtn"
+      type="button"
+    >
+      Save
+    </button>
+
+
+    <button
+      class="btn ghost"
+      id="resetBtn"
+      type="button"
+    >
+      Reset
+    </button>
+
+
+    <span
+      class="save-status"
+      id="saveStatus"
+    ></span>
+
+  </footer>
+
+
+  <script src="../js/admin.js"></script>
+
+</body>
+</html>

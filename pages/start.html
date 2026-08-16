@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BedroBooth — How Many Photos?</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/start.css">
+</head>
+
+<body>
+
+    <div id="bgImage" class="bg-image"></div>
+
+    <div class="filmstrip left"></div>
+    <div class="filmstrip right"></div>
+
+    <div class="bokeh gold" style="width:100px;height:100px; top:20%; left:8%; animation-delay:0.4s;"></div>
+    <div class="bokeh rose" style="width:80px;height:80px; top:75%; left:90%; animation-delay:1.8s;"></div>
+
+    <a href="homescreen.html" class="back-link">← Back</a>
+
+    <main class="select-content">
+
+        <h1 id="selectTitle">How Many Photos?</h1>
+
+        <p id="selectSubtitle">
+            Choose the number of photos
+        </p>
+
+        <div id="countGrid">
+
+            <button class="countBtn" data-count="1">1</button>
+            <button class="countBtn" data-count="2">2</button>
+            <button class="countBtn" data-count="3">3</button>
+            <button class="countBtn" data-count="4">4</button>
+
+        </div>
+
+    </main>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/start.js"></script>
+
+</body>
+</html>

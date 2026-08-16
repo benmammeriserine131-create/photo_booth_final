@@ -1,0 +1,247 @@
+/* ================================================
+   Shared BedroBooth theme: variables + background
+   atmosphere (filmstrip, bokeh, flash) used across
+   index.html, start.html and camera.html
+   ================================================ */
+
+:root{
+  --ink: #ffffff;
+  --velvet-deep: #150a0d;
+  --velvet: #2b0f16;
+  --flash: #fff6df;
+  --gold: #f2b705;
+  --rose: #ff7a94;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html, body{
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  position:relative;
+  background: radial-gradient(120% 90% at 50% 30%, var(--velvet) 0%, var(--velvet-deep) 65%, #0a0507 100%);
+  font-family:'Space Grotesk', sans-serif;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- custom background layer (set by admin panel) ---- */
+.bg-image{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  transition: background-image 0.4s ease;
+}
+
+/* ---- filmstrip edges ---- */
+.filmstrip{
+  position:fixed;
+  top:0; bottom:0;
+  width:42px;
+  background:#0c0608;
+  z-index:5;
+  background-image:
+    radial-gradient(circle at 50% 24px, var(--velvet-deep) 0 8px, transparent 8.5px);
+  background-size: 42px 48px;
+  background-repeat: repeat-y;
+  animation: reel 6s linear infinite;
+  box-shadow: 0 0 18px rgba(0,0,0,0.6) inset;
+}
+.filmstrip.left{ left:0; }
+.filmstrip.right{ right:0; }
+
+@keyframes reel{
+  from{ background-position-y: 0; }
+  to{ background-position-y: 48px; }
+}
+
+/* ---- ambient string-light bokeh ---- */
+.bokeh{
+  position:fixed;
+  border-radius:50%;
+  filter: blur(2px);
+  opacity:0.55;
+  pointer-events:none;
+  z-index:1;
+  animation: drift 7s ease-in-out infinite;
+}
+.bokeh.gold{ background: radial-gradient(circle, var(--gold), transparent 70%); }
+.bokeh.rose{ background: radial-gradient(circle, var(--rose), transparent 70%); }
+
+@keyframes drift{
+  0%, 100%{ transform: translateY(0) scale(1); }
+  50%{ transform: translateY(-18px) scale(1.12); }
+}
+
+/* ---- the flash (looping ambient version, used on index/start) ---- */
+.flash-burst{
+  position:fixed;
+  top:50%; left:50%;
+  width:60vmax; height:60vmax;
+  transform: translate(-50%,-50%);
+  border-radius:50%;
+  background: radial-gradient(circle, var(--flash) 0%, rgba(255,246,223,0.35) 28%, rgba(255,246,223,0) 62%);
+  opacity:0;
+  z-index:2;
+  animation: flashcycle 6s ease-in-out infinite;
+}
+.flash-white{
+  position:fixed;
+  inset:0;
+  background: var(--flash);
+  opacity:0;
+  z-index:3;
+  pointer-events:none;
+  animation: flashwhite 6s ease-in-out infinite;
+}
+.flash-white.manual{
+  animation: none;
+}
+.flash-white.fire{
+  animation: flashfire 0.5s ease-out;
+}
+
+@keyframes flashcycle{
+  0%, 82%{ opacity:0; }
+  86%{ opacity:1; }
+  92%{ opacity:0.3; }
+  100%{ opacity:0; }
+}
+@keyframes flashwhite{
+  0%, 84%{ opacity:0; }
+  86%{ opacity:0.9; }
+  89%{ opacity:0; }
+  100%{ opacity:0; }
+}
+@keyframes flashfire{
+  0%{ opacity:0; }
+  15%{ opacity:1; }
+  100%{ opacity:0; }
+}
+
+/* ---- settings access (kiosk operator only) ---- */
+.settings-link{
+  position:fixed;
+  bottom:14px;
+  right:16px;
+  z-index:6;
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color: rgba(247,236,225,0.25);
+  text-decoration:none;
+  font-size:1.1rem;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.settings-link:hover{
+  color: rgba(247,236,225,0.8);
+  background: rgba(255,255,255,0.06);
+}
+
+/* ---- back link, used on start/camera ---- */
+.back-link{
+  position:fixed;
+  top:18px;
+  left:24px;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color: rgba(247,236,225,0.55);
+  text-decoration:none;
+  font-size:0.85rem;
+  letter-spacing:0.05em;
+  transition: color 0.2s ease;
+}
+.back-link:hover{ color: var(--gold); }
+
+/* ================================================
+   Home screen content (logo / tagline / call to action)
+   Shared here so index.html doesn't need its own stylesheet.
+   ================================================ */
+
+.content{
+  position:relative;
+  z-index:4;
+  text-align:center;
+  padding: 0 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap: 14px;
+}
+
+/* text logo — the admin-editable brand name */
+.logo{
+  font-family:'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+.logo::after{
+  content:"";
+  display:block;
+  width: 70px;
+  height: 2px;
+  background: var(--gold);
+  margin: 16px auto 0;
+  opacity: .9;
+}
+
+/* uploaded logo image — sits at the top of the page, independent of the
+   brand text below; never boxed, always proportion-preserving */
+.logo-image{
+  position: fixed;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display:block;
+  max-width: min(60vw, 320px);
+  max-height: 14vh;
+  width:auto;
+  height:auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));
+}
+
+.tagline{
+  font-family:'Caveat', cursive;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  color: rgba(247,236,225,0.85);
+}
+
+.cta{
+  margin-top: 18px;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(247,236,225,0.55);
+  animation: ctaPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ctaPulse{
+  0%, 100%{ opacity: 0.5; }
+  50%{ opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@media (max-width: 480px){
+  .filmstrip{ width:24px; background-size: 24px 34px; }
+}
